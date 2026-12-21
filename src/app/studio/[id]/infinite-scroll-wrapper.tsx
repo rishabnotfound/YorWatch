@@ -25,7 +25,9 @@ export function InfiniteScrollWrapper({
   studioId,
 }: InfiniteScrollWrapperProps) {
   const fetchMore = async (page: number) => {
-    return fetchApi(`/api/discover/movie?company=${studioId}&page=${page}`);
+    return fetchApi<{ results: InfiniteScrollWrapperProps['initialItems']; total_pages: number }>(
+      `/api/discover/movie?company=${studioId}&page=${page}`,
+    );
   };
 
   return (

@@ -27,7 +27,9 @@ export function InfiniteScrollWrapper({
   mediaType,
 }: InfiniteScrollWrapperProps) {
   const fetchMore = async (page: number) => {
-    return fetchApi(`/api/discover/${mediaType}?genre=${genreId}&page=${page}`);
+    return fetchApi<{ results: InfiniteScrollWrapperProps['initialItems']; total_pages: number }>(
+      `/api/discover/${mediaType}?genre=${genreId}&page=${page}`,
+    );
   };
 
   return (

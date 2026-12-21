@@ -21,9 +21,10 @@ function getKey(): Promise<CryptoKey> {
   return g.__keyPromise
 }
 
-function fromB64(s: string): Uint8Array {
+function fromB64(s: string): Uint8Array<ArrayBuffer> {
   const bin = atob(s)
-  const out = new Uint8Array(bin.length)
+  const buf = new ArrayBuffer(bin.length)
+  const out = new Uint8Array(buf)
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
   return out
 }

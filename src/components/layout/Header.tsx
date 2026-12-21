@@ -125,7 +125,7 @@ export function Header() {
     }
     setIsLoading(true);
     try {
-      const data = await fetchApi<{ results: unknown[] }>(`/api/search?q=${encodeURIComponent(searchQuery)}`);
+      const data = await fetchApi<{ results: SearchSuggestion[] }>(`/api/search?q=${encodeURIComponent(searchQuery)}`);
       setSuggestions(data.results?.slice(0, 6) || []);
     } catch {
       setSuggestions([]);

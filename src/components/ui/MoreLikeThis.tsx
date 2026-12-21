@@ -39,7 +39,7 @@ export function MoreLikeThis({ mediaId, mediaType, initialItems }: MoreLikeThisP
     setIsLoading(true);
     try {
       const nextPage = page + 1;
-      const data = await fetchApi<{ results: MediaItem[] }>(
+      const data = await fetchApi<{ results: MediaItem[]; total_pages: number }>(
         `/api/more-like-this?id=${mediaId}&type=${mediaType}&page=${nextPage}&source=${source}`
       );
 
@@ -49,7 +49,7 @@ export function MoreLikeThis({ mediaId, mediaType, initialItems }: MoreLikeThisP
           setSource('similar');
           setPage(1);
           // Fetch similar from page 1
-          const similarData = await fetchApi<{ results: MediaItem[] }>(
+          const similarData = await fetchApi<{ results: MediaItem[]; total_pages: number }>(
             `/api/more-like-this?id=${mediaId}&type=${mediaType}&page=1&source=similar`
           );
 

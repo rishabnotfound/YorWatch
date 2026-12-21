@@ -25,7 +25,9 @@ export function SearchResultsWrapper({
   initialItems,
 }: SearchResultsWrapperProps) {
   const fetchMore = async (page: number) => {
-    return fetchApi(`/api/search/multi?q=${encodeURIComponent(query)}&page=${page}`);
+    return fetchApi<{ results: SearchResultsWrapperProps['initialItems']; total_pages: number }>(
+      `/api/search/multi?q=${encodeURIComponent(query)}&page=${page}`,
+    );
   };
 
   return (

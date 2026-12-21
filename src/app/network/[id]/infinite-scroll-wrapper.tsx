@@ -25,7 +25,9 @@ export function InfiniteScrollWrapper({
   networkId,
 }: InfiniteScrollWrapperProps) {
   const fetchMore = async (page: number) => {
-    return fetchApi(`/api/discover/tv?network=${networkId}&page=${page}`);
+    return fetchApi<{ results: InfiniteScrollWrapperProps['initialItems']; total_pages: number }>(
+      `/api/discover/tv?network=${networkId}&page=${page}`,
+    );
   };
 
   return (
