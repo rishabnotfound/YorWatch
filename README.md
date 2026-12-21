@@ -7,7 +7,7 @@
 <p align="center">
   A beautiful movie and TV show discovery app powered by TMDB.
   <br />
-  <a href="https://yorwatch.vercel.app">View Demo</a>
+  <a href="https://yorwatch.rishab.cv">View Demo</a>
 </p>
 
 ## Preview 
