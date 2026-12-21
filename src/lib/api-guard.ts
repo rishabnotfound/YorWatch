@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 const ALLOWED_HOSTS = new Set([
   'localhost:3000',
   '127.0.0.1:3000',
-  'yorwatch.vercel.app',
+  'yorwatch.rishab.cv',
 ])
 
 // ponytail: in-memory per-instance bucket. Leaks across Vercel cold starts and
