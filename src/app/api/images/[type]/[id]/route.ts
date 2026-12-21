@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -26,7 +27,7 @@ export async function GET(
     const anyLogo = data.logos?.[0];
     const logo = englishLogo?.file_path || anyLogo?.file_path || null;
 
-    return NextResponse.json({ logo });
+    return encryptJson({ logo });
   } catch {
     return NextResponse.json({ logo: null }, { status: 500 });
   }

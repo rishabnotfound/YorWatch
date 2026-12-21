@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -19,7 +20,7 @@ export async function GET(
     }
 
     const data = await response.json();
-    return NextResponse.json(data);
+    return encryptJson(data);
   } catch {
     return NextResponse.json({ error: 'Failed to fetch person' }, { status: 500 });
   }

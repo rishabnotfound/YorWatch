@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
   const page = searchParams.get('page') || '1';
 
   if (!query) {
-    return NextResponse.json({ results: [], total_pages: 0 });
+    return encryptJson({ results: [], total_pages: 0 });
   }
 
   try {
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest) {
         item.media_type === 'movie' || item.media_type === 'tv'
     );
 
-    return NextResponse.json({
+    return encryptJson({
       results: filtered,
       total_pages: data.total_pages,
       total_results: data.total_results,

@@ -1,6 +1,7 @@
 'use client';
 
 import { InfiniteScroll } from '@/components/ui';
+import { fetchApi } from '@/lib/api-client';
 
 interface SearchResultsWrapperProps {
   query: string;
@@ -24,8 +25,7 @@ export function SearchResultsWrapper({
   initialItems,
 }: SearchResultsWrapperProps) {
   const fetchMore = async (page: number) => {
-    const res = await fetch(`/api/search/multi?q=${encodeURIComponent(query)}&page=${page}`);
-    return res.json();
+    return fetchApi(`/api/search/multi?q=${encodeURIComponent(query)}&page=${page}`);
   };
 
   return (

@@ -65,6 +65,7 @@ Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and look
    Create a `.env.local` file in the root directory:
    ```env
    TMDB_API_KEY=your_tmdb_api_key_here
+   API_ENC_KEY=any_long_random_string_32_or_more_chars
    ```
 
 4. **Run the development server**
@@ -99,15 +100,18 @@ src/
 | Variable | Description |
 |----------|-------------|
 | `TMDB_API_KEY` | Your TMDB API key (required) |
+| `API_ENC_KEY` | Shared secret used to encrypt `/api/*` responses so they aren't usable as a public TMDB proxy. Any 32+ character string. Required. |
 
-## Configuration
+## API Protection
 
-Edit `config.js` at the repo root:
+The `/api/*` routes that proxy TMDB are wrapped by a Next.js middleware (`src/middleware.ts`) that:
 
-| Key | Values | Description |
-|-----|--------|-------------|
-| `site_name` | string | Brand name used across the UI |
-| `fetch_switch_mode` | `'csr'` \| `'ssr'` | How TMDB data is fetched. `csr` routes through the local `/api/*` routes (lighter on Vercel bandwidth); `ssr` fetches directly from server components at render time. |
+- Checks `Origin`/`Referer` against an allowlist in `src/lib/api-guard.ts` (`localhost`, prod domain). Mismatched or missing → `403`.
+- Rate-limits to 60 req/min per IP (in-memory; survives one lambda instance).
+- Encrypts the JSON body with AES-GCM; the browser decrypts via `fetchApi()` in `src/lib/api-client.ts`.
+
+The decryption key is embedded in `public/key.wasm`, regenerated on every `npm run dev` / `npm run build` from `API_ENC_KEY` (see `scripts/build-key-wasm.mjs`). `public/key.wasm` is gitignored — it must be rebuilt in any environment you deploy to. On Vercel, set `API_ENC_KEY` in the project env vars and the prebuild hook produces the file automatically.
+
 
 ## Contributing
 

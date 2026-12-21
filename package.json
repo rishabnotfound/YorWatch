@@ -5,6 +5,9 @@
   "description": "A beautiful movie and TV show discovery app powered by TMDB",
   "private": true,
   "scripts": {
+    "build-key": "node scripts/build-key-wasm.mjs",
+    "predev": "node scripts/build-key-wasm.mjs",
+    "prebuild": "node scripts/build-key-wasm.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

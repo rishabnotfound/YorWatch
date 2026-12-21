@@ -10,6 +10,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/free-mode';
 import '@/styles/TrendingCarousel.css';
+import { fetchApi } from '@/lib/api-client';
 
 const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
 
@@ -179,13 +180,7 @@ function Carousel({ apiUrl, linkPrefix, isMovie }: CarouselProps) {
   useEffect(() => {
     const fetchTrendingItems = async () => {
       try {
-        const response = await fetch(apiUrl);
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch ${isMovie ? 'movies' : 'TV shows'}`);
-        }
-
-        const data = await response.json();
+        const data = await fetchApi<{ results: TrendingItem[] }>(apiUrl);
         const topItems = data.results.slice(0, 10);
         setItems(topItems);
         setLoading(false);

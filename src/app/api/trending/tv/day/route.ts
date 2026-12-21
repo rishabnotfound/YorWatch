@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const TMDB_API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -15,7 +16,7 @@ export async function GET() {
     }
 
     const data = await response.json();
-    return NextResponse.json(data);
+    return encryptJson(data);
   } catch (error) {
     console.error('Error fetching trending TV shows:', error);
     return NextResponse.json(

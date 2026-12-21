@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getImageUrl } from '@/lib/tmdb';
+import { fetchApi } from '@/lib/api-client';
 import { IconX, IconLoader2, IconAlertCircle } from '@tabler/icons-react';
 import { site_name } from '../../../config.js';
 
@@ -110,11 +111,7 @@ function PlayContent() {
 
     const fetchTrailer = async () => {
       try {
-        const response = await fetch(`/api/trailer?mediaType=${mediaType}&id=${id}`);
-        if (!response.ok) {
-          throw new Error('No trailer available');
-        }
-        const data = await response.json();
+        const data = await fetchApi<{ key: string }>(`/api/trailer?mediaType=${mediaType}&id=${id}`);
         setVideoKey(data.key);
       } catch (err) {
         setError('No trailer available for this title');

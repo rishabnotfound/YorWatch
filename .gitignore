@@ -20,6 +20,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Generated at build time from API_ENC_KEY
+public/key.wasm
+
 # Local env files
 .env
 .env.local

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -50,7 +51,7 @@ export async function GET(
       media_type: mediaType,
     }));
 
-    return NextResponse.json({
+    return encryptJson({
       results,
       total_pages: data.total_pages,
       total_results: data.total_results,

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getImageUrl } from '@/lib/tmdb';
 import { formatDate, getTitle } from '@/lib/utils';
 import type { PersonDetails } from '@/lib/tmdb';
+import { fetchApi } from '@/lib/api-client';
 import { IconMovie, IconDeviceTv } from '@tabler/icons-react';
 
 interface CastModalProps {
@@ -29,8 +30,7 @@ export function CastModal({ personId, onClose }: CastModalProps) {
     }
 
     setIsLoading(true);
-    fetch(`/api/person/${personId}`)
-      .then((res) => res.json())
+    fetchApi<PersonDetails>(`/api/person/${personId}`)
       .then((data) => {
         setPerson(data);
         setSelectedImage(0);

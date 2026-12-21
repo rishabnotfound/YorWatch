@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { MediaCard, MediaCardSkeleton } from './MediaCard';
+import { fetchApi } from '@/lib/api-client';
 
 interface MediaItem {
   id: number;
@@ -38,10 +39,9 @@ export function MoreLikeThis({ mediaId, mediaType, initialItems }: MoreLikeThisP
     setIsLoading(true);
     try {
       const nextPage = page + 1;
-      const response = await fetch(
+      const data = await fetchApi<{ results: MediaItem[] }>(
         `/api/more-like-this?id=${mediaId}&type=${mediaType}&page=${nextPage}&source=${source}`
       );
-      const data = await response.json();
 
       if (data.results.length === 0) {
         // If recommendations are exhausted, switch to similar
@@ -49,10 +49,9 @@ export function MoreLikeThis({ mediaId, mediaType, initialItems }: MoreLikeThisP
           setSource('similar');
           setPage(1);
           // Fetch similar from page 1
-          const similarResponse = await fetch(
+          const similarData = await fetchApi<{ results: MediaItem[] }>(
             `/api/more-like-this?id=${mediaId}&type=${mediaType}&page=1&source=similar`
           );
-          const similarData = await similarResponse.json();
 
           if (similarData.results.length === 0) {
             setHasMore(false);

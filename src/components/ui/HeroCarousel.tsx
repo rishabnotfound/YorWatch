@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import { getTitle, getDate, formatYear, truncateText, getMediaType } from '@/lib/utils';
 import { CircularRating } from './CircularRating';
+import { fetchApi } from '@/lib/api-client';
 
 interface HeroItem {
   id: number;
@@ -45,8 +46,7 @@ export function HeroCarousel({ items, autoPlayInterval = 6000 }: HeroCarouselPro
     displayItems.forEach(async (item) => {
       const mediaType = getMediaType(item);
       try {
-        const res = await fetch(`/api/images/${mediaType}/${item.id}`);
-        const data = await res.json();
+        const data = await fetchApi<{ logo: string | null }>(`/api/images/${mediaType}/${item.id}`);
         if (data.logo) {
           setLogos((prev) => ({ ...prev, [item.id]: data.logo }));
         }

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { getTitle, getDate, formatYear, getMediaType, truncateText } from '@/lib/utils';
 import { CircularRating } from './CircularRating';
+import { fetchApi } from '@/lib/api-client';
 import { createPortal } from 'react-dom';
 
 interface MediaCardProps {
@@ -121,11 +122,8 @@ export function MediaCard({ item, variant = 'poster', priority = false, showHove
     const fetchLogo = async () => {
       setLogoLoading(true);
       try {
-        const response = await fetch(`/api/images/${mediaType}/${item.id}`);
-        if (response.ok) {
-          const data = await response.json();
-          setLogo(data.logo);
-        }
+        const data = await fetchApi<{ logo: string | null }>(`/api/images/${mediaType}/${item.id}`);
+        setLogo(data.logo);
       } catch {
         // Silently fail, we'll just show the title
       } finally {

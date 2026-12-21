@@ -13,6 +13,7 @@ import {
   MobileNavHeader,
 } from '@/components/ui/resizable-navbar';
 import { IconSearch, IconX, IconUser, IconLogout, IconList, IconMovie, IconDeviceTv } from '@tabler/icons-react';
+import { fetchApi } from '@/lib/api-client';
 import { getImageUrl } from '@/lib/tmdb';
 import {
   getSearchHistory,
@@ -124,8 +125,7 @@ export function Header() {
     }
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}`);
-      const data = await res.json();
+      const data = await fetchApi<{ results: unknown[] }>(`/api/search?q=${encodeURIComponent(searchQuery)}`);
       setSuggestions(data.results?.slice(0, 6) || []);
     } catch {
       setSuggestions([]);

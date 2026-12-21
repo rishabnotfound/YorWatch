@@ -12,6 +12,7 @@ import {
   removeFromSearchHistory,
 } from '@/lib/search-history';
 import { getImageUrl } from '@/lib/tmdb';
+import { fetchApi } from '@/lib/api-client';
 
 interface SearchSuggestion {
   id: number;
@@ -60,8 +61,7 @@ export function SearchInput({ className, autoFocus = false }: SearchInputProps) 
     }
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}`);
-      const data = await res.json();
+      const data = await fetchApi<{ results: unknown[] }>(`/api/search?q=${encodeURIComponent(searchQuery)}`);
       setSuggestions(data.results?.slice(0, 6) || []);
     } catch {
       setSuggestions([]);

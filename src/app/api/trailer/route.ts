@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { encryptJson } from '@/lib/api-guard';
 
 const API_KEY = process.env.TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -43,7 +44,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'No trailer found' }, { status: 404 });
     }
 
-    return NextResponse.json({
+    return encryptJson({
       key: trailer.key,
       name: trailer.name,
       type: trailer.type,

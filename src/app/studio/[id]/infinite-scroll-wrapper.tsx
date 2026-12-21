@@ -1,6 +1,7 @@
 'use client';
 
 import { InfiniteScroll } from '@/components/ui';
+import { fetchApi } from '@/lib/api-client';
 
 interface InfiniteScrollWrapperProps {
   initialItems: Array<{
@@ -24,8 +25,7 @@ export function InfiniteScrollWrapper({
   studioId,
 }: InfiniteScrollWrapperProps) {
   const fetchMore = async (page: number) => {
-    const res = await fetch(`/api/discover/movie?company=${studioId}&page=${page}`);
-    return res.json();
+    return fetchApi(`/api/discover/movie?company=${studioId}&page=${page}`);
   };
 
   return (
