@@ -100,6 +100,15 @@ src/
 |----------|-------------|
 | `TMDB_API_KEY` | Your TMDB API key (required) |
 
+## Configuration
+
+Edit `config.js` at the repo root:
+
+| Key | Values | Description |
+|-----|--------|-------------|
+| `site_name` | string | Brand name used across the UI |
+| `fetch_switch_mode` | `'csr'` \| `'ssr'` | How TMDB data is fetched. `csr` routes through the local `/api/*` routes (lighter on Vercel bandwidth); `ssr` fetches directly from server components at render time. |
+
 ## Contributing
 
 Feel free to open issues or submit pull requests. All contributions are welcome!
